@@ -174,6 +174,7 @@ h1{font-size:15px;font-weight:600;color:#555;margin-bottom:1.2rem;text-align:cen
         <button class="lbtn active" id="lb7" onclick="toggleLesson(7,this)">L7</button>
         <button class="lbtn active" id="lb8" onclick="toggleLesson(8,this)">L8</button>
         <button class="lbtn active" id="lb9" onclick="toggleLesson(9,this)">L9</button>
+        <button class="lbtn active" id="lb10" onclick="toggleLesson(10,this)">L10</button>
       </div>
       <div class="filter-row">
         <span class="filter-label">Tema</span>
@@ -190,6 +191,8 @@ h1{font-size:15px;font-weight:600;color:#555;margin-bottom:1.2rem;text-align:cen
         <button class="tbtn" onclick="selectTheme('colores')">🎨 Colores</button>
         <button class="tbtn" onclick="selectTheme('pasatiempos')">🎶 Pasatiempos</button>
         <button class="tbtn" onclick="selectTheme('escritura')">✍️ Escritura</button>
+        <button class="tbtn" onclick="selectTheme('animales')">🐾 Animales</button>
+        <button class="tbtn" onclick="selectTheme('ubicacion')">🧭 Ubicación</button>
       </div>
     </div>
   </div>
@@ -667,6 +670,52 @@ const WORD_THEMES={
   "9|おくさん":['personas'],
   "9|つま／かない":['personas'],
   "9|こども":['personas'],
+  "10|あります":['verbos'],
+  "10|います":['verbos'],
+  "10|いろいろ":['adjetivos'],
+  "10|おとこの ひと":['personas'],
+  "10|おんなの ひと":['personas'],
+  "10|おとこの こ":['personas'],
+  "10|おんなの こ":['personas'],
+  "10|いぬ":['animales'],
+  "10|ねこ":['animales'],
+  "10|パンダ":['animales'],
+  "10|ぞう":['animales'],
+  "10|き":['objetos'],
+  "10|もの":['objetos'],
+  "10|でんち":['objetos'],
+  "10|はこ":['objetos'],
+  "10|スイッチ":['objetos'],
+  "10|れいぞうこ":['objetos'],
+  "10|テーブル":['objetos'],
+  "10|ベッド":['objetos'],
+  "10|たな":['objetos'],
+  "10|ドア":['objetos'],
+  "10|まど":['objetos'],
+  "10|ポスト":['objetos'],
+  "10|ビル":['lugares'],
+  "10|ATM":['objetos'],
+  "10|コンビニ":['lugares'],
+  "10|こうえん":['lugares'],
+  "10|きっさてん":['lugares'],
+  "10|〜や":['lugares'],
+  "10|のりば":['lugares'],
+  "10|けん":['lugares'],
+  "10|うえ":['ubicacion'],
+  "10|した":['ubicacion'],
+  "10|まえ":['ubicacion'],
+  "10|うしろ":['ubicacion'],
+  "10|みぎ":['ubicacion'],
+  "10|ひだり":['ubicacion'],
+  "10|なか":['ubicacion'],
+  "10|そと":['ubicacion'],
+  "10|となり":['ubicacion'],
+  "10|ちかく":['ubicacion'],
+  "10|あいだ":['ubicacion'],
+  "10|ナンプラー":['comida'],
+  "10|いちばん した":['ubicacion'],
+  "10|とうきょう ディズニーランド":['lugares'],
+  "10|アジアストア":['lugares'],
 };
 
 const ALL = [
@@ -1101,6 +1150,55 @@ const ALL = [
   {es:"[〜] es un poco difícil. (eufemismo utilizado para rechazar una invitación)", kana:"ちょっと……。", accepted:["chotto", "wa chotto"], l:9},
   {es:"¿No puede?", kana:"だめですか。", accepted:["dame desu ka"], l:9},
   {es:"Por favor, vuelva a invitarme una próxima vez. (esta expresión se emplea al rechazar una invitación de manera indirecta considerando el sentimiento de quien le ha invitado)", kana:"また こんど おねがいします。", accepted:["mata kondo onegai shimasu"], l:9},
+  {es:"estar, haber (cosas inanimadas)", kana:"あります", accepted:["arimasu"], l:10},
+  {es:"estar, haber, existir (seres animados)", kana:"います", accepted:["imasu"], l:10},
+  {es:"diversos", kana:"いろいろ", accepted:["iroiro"], l:10},
+  {es:"hombre", kana:"おとこの ひと", accepted:["otoko no hito"], l:10},
+  {es:"mujer", kana:"おんなの ひと", accepted:["onna no hito"], l:10},
+  {es:"niño", kana:"おとこの こ", accepted:["otoko no ko"], l:10},
+  {es:"niña", kana:"おんなの こ", accepted:["onna no ko"], l:10},
+  {es:"perro", kana:"いぬ", accepted:["inu"], l:10},
+  {es:"gato", kana:"ねこ", accepted:["neko"], l:10},
+  {es:"panda", kana:"パンダ", accepted:["panda"], l:10},
+  {es:"elefante", kana:"ぞう", accepted:["zou", "zo"], l:10},
+  {es:"árbol, madera", kana:"き", accepted:["ki"], l:10},
+  {es:"cosa, objeto", kana:"もの", accepted:["mono"], l:10},
+  {es:"pila, batería", kana:"でんち", accepted:["denchi"], l:10},
+  {es:"caja", kana:"はこ", accepted:["hako"], l:10},
+  {es:"interruptor", kana:"スイッチ", accepted:["suicchi", "suitchi"], l:10},
+  {es:"refrigerador", kana:"れいぞうこ", accepted:["reizouko", "reizoko"], l:10},
+  {es:"mesa", kana:"テーブル", accepted:["teeburu", "teburu"], l:10},
+  {es:"cama", kana:"ベッド", accepted:["beddo"], l:10},
+  {es:"estante", kana:"たな", accepted:["tana"], l:10},
+  {es:"puerta", kana:"ドア", accepted:["doa"], l:10},
+  {es:"ventana", kana:"まど", accepted:["mado"], l:10},
+  {es:"buzón", kana:"ポスト", accepted:["posuto"], l:10},
+  {es:"edificio", kana:"ビル", accepted:["biru"], l:10},
+  {es:"ATM, cajero automático", kana:"ATM", accepted:["atm", "eitiiemu", "eitiemu"], l:10},
+  {es:"tienda de conveniencia, tienda 24 horas", kana:"コンビニ", accepted:["konbini"], l:10},
+  {es:"parque", kana:"こうえん", accepted:["kouen", "koen"], l:10},
+  {es:"cafetería", kana:"きっさてん", accepted:["kissaten"], l:10},
+  {es:"tienda de 〜", kana:"〜や", accepted:["ya"], l:10},
+  {es:"lugar donde se toman taxis, trenes, etc.", kana:"のりば", accepted:["noriba"], l:10},
+  {es:"prefectura (equivale a provincias, departamentos, etc.)", kana:"けん", accepted:["ken"], l:10},
+  {es:"encima, arriba", kana:"うえ", accepted:["ue"], l:10},
+  {es:"debajo, abajo", kana:"した", accepted:["shita"], l:10},
+  {es:"delante, adelante", kana:"まえ", accepted:["mae"], l:10},
+  {es:"detrás, atrás", kana:"うしろ", accepted:["ushiro"], l:10},
+  {es:"derecha", kana:"みぎ", accepted:["migi"], l:10},
+  {es:"izquierda", kana:"ひだり", accepted:["hidari"], l:10},
+  {es:"dentro", kana:"なか", accepted:["naka"], l:10},
+  {es:"fuera", kana:"そと", accepted:["soto"], l:10},
+  {es:"al lado", kana:"となり", accepted:["tonari"], l:10},
+  {es:"cerca", kana:"ちかく", accepted:["chikaku"], l:10},
+  {es:"entre", kana:"あいだ", accepted:["aida"], l:10},
+  {es:"〜, 〜, y otros", kana:"〜や 〜など", accepted:["ya nado", "yanado"], l:10},
+  {es:"[Muchas] gracias.", kana:"すみません。", accepted:["sumimasen", "doumo sumimasen", "domo sumimasen"], l:10},
+  {es:"nam pla (salsa popularmente usada en la culinaria del Sudeste Asiático)", kana:"ナンプラー", accepted:["nampuraa", "nanpuraa", "nampura", "nanpura"], l:10},
+  {es:"sección", kana:"コーナー", accepted:["koonaa", "konaa", "kona"], l:10},
+  {es:"el más inferior", kana:"いちばん した", accepted:["ichiban shita"], l:10},
+  {es:"Disneylandia de Tokio", kana:"とうきょう ディズニーランド", accepted:["toukyou dizuniirando", "tokyo dizuniirando", "toukyou dizunirando", "tokyo dizunirando"], l:10},
+  {es:"supermercado ficticio", kana:"アジアストア", accepted:["ajia sutoa"], l:10},
 ];
 
 // Tag themes
@@ -1108,7 +1206,7 @@ ALL.forEach(tagThemes);
 
 // ── STATE ─────────────────────────────────────────────────────────
 let deck=[], idx=0, cardStates=[];
-let activeLessons=new Set([1,2,3,4,5,6,7,8,9]);
+let activeLessons=new Set([1,2,3,4,5,6,7,8,9,10]);
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
 
@@ -1126,19 +1224,21 @@ function buildDeck(){
 
 // ── THEME FILTER ──────────────────────────────────────────────────
 const THEME_LESSONS = {
-  verbos:    [4,5,6,7,9],
+  verbos:    [4,5,6,7,9,10],
   tiempo:    [4,5,9],
-  lugares:   [3,4,5,8],
+  lugares:   [3,4,5,8,10],
   transporte: [5],
-  comida:    [6,8,9],
-  personas:  [1,5,7,9],
-  objetos:   [2,7,8,9],
-  frases:    [1,2,3,5,6,7,8,9],
+  comida:    [6,8,9,10],
+  personas:  [1,5,7,9,10],
+  objetos:   [2,7,8,9,10],
+  frases:    [1,2,3,5,6,7,8,9,10],
   paises:    [1,4,7],
-  adjetivos: [8,9],
+  adjetivos: [8,9,10],
   colores:   [8],
   pasatiempos: [9],
   escritura: [9],
+  animales: [10],
+  ubicacion: [10],
 };
 
 
@@ -1155,7 +1255,7 @@ function selectTheme(theme){
     activeTheme=null;
     document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
     // restore all lessons
-    [1,2,3,4,5,6,7,8,9].forEach(n=>{
+    [1,2,3,4,5,6,7,8,9,10].forEach(n=>{
       activeLessons.add(n);
       const btn=document.getElementById('lb'+n);
       if(btn) btn.classList.add('active');
@@ -1169,7 +1269,7 @@ function selectTheme(theme){
   // activate only relevant lessons, deactivate others
   const relevant=new Set(THEME_LESSONS[theme]||[]);
   activeLessons.clear();
-  [1,2,3,4,5,6,7,8,9].forEach(n=>{
+  [1,2,3,4,5,6,7,8,9,10].forEach(n=>{
     const btn=document.getElementById('lb'+n);
     if(relevant.has(n)){
       activeLessons.add(n);
